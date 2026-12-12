@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Рины</title>
+    <!-- Подключаем красивый рукописный шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* Темный глубокий фон */
+            background: radial-gradient(circle at center, #3a1c24 0%, #15080b 100%);
+            font-family: 'Caveat', cursive;
+            text-align: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .message {
+            color: #fff;
+            font-size: 3.5rem;
+            margin-bottom: 50px;
+            line-height: 1.2;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            z-index: 2;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* Рисуем сердце чистым CSS - никаких картинок! */
+        .heart-css {
+            position: relative;
+            width: 120px;
+            height: 108px;
+            animation: pulse 1.8s infinite ease-in-out;
+            filter: drop-shadow(0 10px 25px rgba(255, 20, 60, 0.5));
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .heart-css::before,
+        .heart-css::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 60px;
+            height: 96px;
+            border-radius: 60px 60px 0 0;
+            /* Градиент для объема */
+            background: linear-gradient(to bottom right, #ff1a4d, #cc0033);
+        }
+
+        .heart-css::before {
+            left: 60px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart-css::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптив для телефонов */
+        @media (max-width: 600px) {
+            .message { 
+                font-size: 2.5rem; 
+                margin-bottom: 40px; 
+            }
+            .heart-css { 
+                transform: scale(0.8); 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="message">
+        Приятнава аппетина,<br>
+        Рина Алексеевна!
+    </div>
+    
+    <!-- Сердце создано кодом, файл не нужен -->
+    <div class="heart-css" id="mainHeart"></div>
+
+    <script>
+        // Интерактив: при клике сердце бьется быстрее
+        const heart = document.getElementById('mainHeart');
+        
+        heart.addEventListener('click', function() {
+            this.style.animation = 'none';
+            this.offsetHeight; /* Триггер перерисовки */
+            this.style.animation = 'pulse 0.6s infinite ease-in-out';
+            
+            setTimeout(() => {
+                this.style.animation = 'pulse 1.8s infinite ease-in-out';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
